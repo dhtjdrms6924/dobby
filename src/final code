@@ -1,0 +1,55 @@
+1. 터미널1 가제보 실행
+source ~/robot_ws/install/setup.bash
+ros2 launch vehicle_gazebo sim.launch.py
+
+
+2. 터미널 2 slam실행
+source ~/robot_ws/install/setup.bash
+ros2 launch vehicle_gazebo sim.launch.py
+
+3. 로봇 조종
+ros2 run teleop_twist_keyboard teleop_twist_keyboard
+
+4. rviz2 실행
+source /opt/ros/humble/setup.bash
+rviz2
+
+5. 지도 저장
+# 1. 지도를 저장할 폴더 생성
+mkdir -p ~/robot_ws/src/vehicle_navigation/maps
+
+# 2. 지도 저장 실행 (파일 이름을 my_map으로 지정)
+ros2 run nav2_map_server map_saver_cli -f ~/robot_ws/src/vehicle_navigation/maps/my_map
+
+6. 지도상 좌표 찾기
+# 새로운 터미널에서 실행
+source /opt/ros/humble/setup.bash
+ros2 topic echo /clicked_point
+
+7. rasa에 적용
+1) actions.py의 goals에 추가
+2) data/nlu.yml에 의도 정의
+3) data/rules.yml에 액션 연결
+4) domain.yml에 액션 등록
+
+7. rasa 학습 시키기
+cd ~/robot_ws/src/rasa_project
+rasa train
+
+
+--------------------------------------------
+
+터미널 1 (가제보): ros2 launch vehicle_gazebo sim.launch.py
+
+터미널 2 (Nav2): ros2 launch nav2_bringup bringup_launch.py use_sim_time:=True map:=/home/ohseonggeun/robot_ws/src/vehicle_navigation/maps/my_map.yaml
+
+터미널 3 (Bridge): ros2 run vehicle_navigation rasa_bridge.py
+
+터미널 4 (Rasa Action): cd ~/robot_ws/src/rasa_project && rasa run actions
+
+터미널 5 (Rasa Shell): cd ~/robot_ws/src/rasa_project && rasa shell
+
+
+
+
+
