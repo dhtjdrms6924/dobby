@@ -1,0 +1,50 @@
+{
+  "text": {
+    "안녕": 12,
+    "안녕하세요": 13,
+    "반가워": 10,
+    "하이": 18,
+    "안녕히": 14,
+    "계세요": 6,
+    "다음에": 8,
+    "봐": 11,
+    "잘": 15,
+    "가": 3,
+    "a": 0,
+    "b": 1,
+    "c로": 2,
+    "거실로": 5,
+    "주방으로": 17,
+    "가줘": 4,
+    "멈춰": 9,
+    "정지": 16,
+    "그만해": 7
+  },
+  "intent": {
+    "greet": 1,
+    "goodbye": 0,
+    "move_to_location": 3,
+    "stop": 4,
+    "move_forward": 2
+  },
+  "response": null,
+  "action_name": {
+    "action_listen": 6,
+    "action_restart": 8,
+    "action_session_start": 11,
+    "action_default_fallback": 4,
+    "action_deactivate_loop": 1,
+    "action_revert_fallback_events": 9,
+    "action_default_ask_affirmation": 2,
+    "action_default_ask_rephrase": 3,
+    "action_two_stage_fallback": 12,
+    "action_unlikely_intent": 13,
+    "action_back": 0,
+    "action_extract_slots": 5,
+    "action_move_robot": 7,
+    "action_send_goal": 10,
+    "utter_stop": 14
+  },
+  "action_text": null,
+  "intent_response_key": null
+}

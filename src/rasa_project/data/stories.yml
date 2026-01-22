@@ -1,36 +1,12 @@
 version: "3.1"
 
 stories:
-
-- story: happy path
+- story: move robot story
   steps:
-  - intent: greet
-  - action: utter_greet
-  - intent: mood_great
-  - action: utter_happy
+  - intent: move_to_location
+  - action: action_move_robot
 
-- story: sad path 1
+- story: stop robot story
   steps:
-  - intent: greet
-  - action: utter_greet
-  - intent: mood_unhappy
-  - action: utter_cheer_up
-  - action: utter_did_that_help
-  - intent: affirm
-  - action: utter_happy
-
-- story: sad path 2
-  steps:
-  - intent: greet
-  - action: utter_greet
-  - intent: mood_unhappy
-  - action: utter_cheer_up
-  - action: utter_did_that_help
-  - intent: deny
-  - action: utter_goodbye
-
-- story: test action
-  steps:
-    - intent: test_action
-    - action: action_test
-
+  - intent: stop
+  - action: utter_stop

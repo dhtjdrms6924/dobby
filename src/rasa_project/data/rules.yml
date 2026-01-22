@@ -1,18 +1,12 @@
 version: "3.1"
 
 rules:
-
-- rule: Say goodbye anytime the user says goodbye
+- rule: move forward
   steps:
-  - intent: goodbye
-  - action: utter_goodbye
+    - intent: move_forward
+    - action: action_send_goal
 
-- rule: Say 'I am a bot' anytime the user challenges
+- rule: stop
   steps:
-  - intent: bot_challenge
-  - action: utter_iamabot
-
-- rule: 안방으로 이동 명령 처리
-  steps:
-  - intent: move_to
-  - action: action_move_to_goal
+    - intent: stop
+    - action: utter_stop
