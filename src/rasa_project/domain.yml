@@ -8,19 +8,19 @@ intents:
   - mood_great
   - mood_unhappy
   - bot_challenge
-  - move_to_location
-  - move_forward
-  - stop
+  - move_to
+  - test_action
 
 entities:
-  - area
+  - location
 
 slots:
-  area:
+  location:
     type: text
+    influence_conversation: true
     mappings:
       - type: from_entity
-        entity: area
+        entity: location
 
 responses:
   utter_greet:
@@ -45,8 +45,13 @@ responses:
   - text: "로봇을 정지합니다."
 
 actions:
+<<<<<<< HEAD
   - action_move_robot
   - action_send_goal
+=======
+  - action_move_to_goal
+  - action_test
+>>>>>>> 8b21e4eb37399848cb14894803a6f7c38a15990b
 
 session_config:
   session_expiration_time: 60
