@@ -1,0 +1,49 @@
+Terminal 1: Gazebo (물리 시뮬레이션)
+가장 먼저 가상 세계와 로봇을 소환합니다.
+
+source ~/robot_ws/install/setup.bash
+ros2 launch vehicle_gazebo sim.launch.py
+
+
+Terminal 2: Nav2 (내비게이션 & RViz)
+지도를 불러오고 경로를 계산할 준비를 합니다.
+
+source ~/robot_ws/install/setup.bash
+ros2 launch nav2_bringup bringup_launch.py use_sim_time:=True map:=/home/ohseonggeun/robot_ws/src/vehicle_navigation/maps/my_map.yaml
+
+
+Terminal 3: ROS2-Rasa Bridge (통신 다리)
+Rasa의 명령을 ROS2 토픽으로 바꿔줍니다.
+
+cd ~/robot_ws
+source install/setup.bash
+ros2 run vehicle_navigation rasa_bridge.py
+
+
+Terminal 4: Rasa Action Server (명령 처리)
+"안방"이 어디인지 알려주는 액션 코드를 실행합니다.
+
+source ~/rasa_ws/venv/bin/activate
+cd ~/robot_ws/src/rasa_project
+rasa run actions
+
+
+terminal 5: Rviz2 실행
+
+source /opt/ros/humble/setup.bash
+rviz2
+
+=>반드시 2D Pose Estimate로 로봇 위치 찍어주기 (로봇 중앙에서 왼쪽으로 화살표)
+
+Terminal 6: Rasa Shell (명령 입력)
+이제 로봇에게 말을 거는 채팅창을 켭니다.
+
+source ~/rasa_ws/venv/bin/activate
+cd ~/robot_ws/src/rasa_project
+rasa shell
+
+=> 안방 가줘
+이때 어디갈지 물어보는데 '안방'을 다시 입력하면 됨
+
+
+
