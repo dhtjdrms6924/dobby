@@ -14,8 +14,13 @@ find_package(xacro REQUIRED)
 # =========================
 # Install resources
 # =========================
-install(
-  DIRECTORY urdf
+# 하나로 통합된 설치 구문입니다.
+# 주의: 이 목록에 있는 폴더들(urdf, config, launch)은 
+# 실제 왼쪽 파일 탐색기에 물리적으로 존재해야 에러가 나지 않습니다.
+install(DIRECTORY
+  urdf
+  config
+  launch
   DESTINATION share/${PROJECT_NAME}
 )
 
