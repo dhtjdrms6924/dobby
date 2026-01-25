@@ -19,7 +19,7 @@ def generate_launch_description():
         PathJoinSubstitution([
             FindPackageShare('vehicle_description'),
             'urdf',
-            'vehicle.xacro'
+            'Vehicle.xacro'
         ])
     ])
 

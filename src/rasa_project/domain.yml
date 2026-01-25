@@ -3,13 +3,8 @@ version: "3.1"
 intents:
   - greet
   - goodbye
-  - affirm
-  - deny
-  - mood_great
-  - mood_unhappy
-  - bot_challenge
   - move_to
-  - test_action
+  - stop
 
 entities:
   - location
@@ -24,34 +19,16 @@ slots:
 
 responses:
   utter_greet:
-  - text: "안녕하세요! 로봇 제어 시스템입니다. 어디로 이동할까요?"
-
-  utter_cheer_up:
-  - text: "기운 내세요! 제가 도와드릴 일이 있을까요?"
-
-  utter_did_that_help:
-  - text: "도움이 되었나요?"
-
-  utter_happy:
-  - text: "좋은 소식이네요!"
+  - text: "안녕하세요! 어디로 이동할까요? (안방, 거실, 주방 가능)"
 
   utter_goodbye:
-  - text: "안녕히 가세요!"
-
-  utter_iamabot:
-  - text: "저는 라즈베리파이 로봇을 제어하는 Rasa 챗봇입니다."
+  - text: "이용해 주셔서 감사합니다. 안녕히 가세요!"
 
   utter_stop:
-  - text: "로봇을 정지합니다."
+  - text: "로봇을 즉시 정지합니다."
 
 actions:
-<<<<<<< HEAD
-  - action_move_robot
-  - action_send_goal
-=======
   - action_move_to_goal
-  - action_test
->>>>>>> 8b21e4eb37399848cb14894803a6f7c38a15990b
 
 session_config:
   session_expiration_time: 60

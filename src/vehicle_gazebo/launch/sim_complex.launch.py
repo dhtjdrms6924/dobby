@@ -13,13 +13,13 @@ def generate_launch_description():
     pkg_vehicle_gazebo = get_package_share_directory('vehicle_gazebo')
     world_path = os.path.join(pkg_vehicle_gazebo, 'worlds', 'complex_map.sdf')
 
-    # 2. 로봇 설명(URDF) 설정
+    # 2. 로봇 설명(URDF) 설정 - 대문자 V 주의
     robot_description_raw = Command([
         'xacro ',
         PathJoinSubstitution([
             FindPackageShare('vehicle_description'),
             'urdf',
-            'vehicle.xacro'
+            'Vehicle.xacro'
         ])
     ])
 
@@ -27,16 +27,17 @@ def generate_launch_description():
 
     return LaunchDescription([
 
-        # 3. Gazebo 실행 설정
+        # 3. Gazebo 실행
         ExecuteProcess(
             cmd=['gazebo', '--verbose', world_path, '-s', 'libgazebo_ros_factory.so'],
             output='screen'
         ),
 
-        # Robot State Publisher
+        # 4. Robot State Publisher
         Node(
             package='robot_state_publisher',
             executable='robot_state_publisher',
+            name='robot_state_publisher',
             output='screen',
             parameters=[{
                 'robot_description': robot_description_param,
@@ -44,8 +45,7 @@ def generate_launch_description():
             }]
         ),
 
-        # 👈 추가: Joint State Publisher
-        # 이 노드가 있어야 RViz에서 바퀴(joint)의 위치(TF)를 정상적으로 계산합니다.
+        # 5. Joint State Publisher
         Node(
             package='joint_state_publisher',
             executable='joint_state_publisher',
@@ -53,13 +53,13 @@ def generate_launch_description():
             parameters=[{'use_sim_time': True}]
         ),
 
-        # Spawn robot
+        # 6. Spawn robot (따옴표 처리가 핵심입니다!)
         Node(
             package='gazebo_ros',
             executable='spawn_entity.py',
             arguments=[
                 '-topic', 'robot_description',
-                '-entity', 'vehicle',
+                '-entity', 'vehicle',  # <--- 여기에 따옴표가 반드시 있어야 합니다!
                 '-x', '0.0', '-y', '0.0', '-z', '0.5' 
             ],
             output='screen'

@@ -11,7 +11,7 @@ def generate_launch_description():
 
     # 1. 월드 파일 경로 설정 
     pkg_vehicle_gazebo = get_package_share_directory('vehicle_gazebo')
-    world_path = os.path.join(pkg_vehicle_gazebo, 'worlds', 'makerspace.sdf')
+    world_path = os.path.join(pkg_vehicle_gazebo, 'worlds', 'makerspace_final.sdf')
 
     # 2. 로봇 설명(URDF) 설정
     robot_description_raw = Command([
@@ -19,7 +19,7 @@ def generate_launch_description():
         PathJoinSubstitution([
             FindPackageShare('vehicle_description'),
             'urdf',
-            'vehicle.xacro'
+            'Vehicle.xacro'
         ])
     ])
 

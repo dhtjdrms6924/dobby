@@ -1,12 +1,17 @@
 version: "3.1"
 
 rules:
-- rule: move forward
+- rule: 인사하기
   steps:
-    - intent: move_forward
-    - action: action_send_goal
+  - intent: greet
+  - action: utter_greet
 
-- rule: stop
+- rule: 정지 명령
   steps:
-    - intent: stop
-    - action: utter_stop
+  - intent: stop
+  - action: utter_stop
+
+- rule: 이동 명령 처리
+  steps:
+  - intent: move_to
+  - action: action_move_to_goal

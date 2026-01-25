@@ -1,5 +1,5 @@
 <sdf version='1.7'>
-  <world name='default'>
+  <world name='makerspace_world'>
     <light name='sun' type='directional'>
       <cast_shadows>1</cast_shadows>
       <pose>0 0 10 0 -0 0</pose>
@@ -65,32 +65,9 @@
         <kinematic>0</kinematic>
       </link>
     </model>
-    <gravity>0 0 -9.8</gravity>
-    <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
-    <atmosphere type='adiabatic'/>
-    <physics type='ode'>
-      <max_step_size>0.001</max_step_size>
-      <real_time_factor>1</real_time_factor>
-      <real_time_update_rate>1000</real_time_update_rate>
-    </physics>
-    <scene>
-      <ambient>0.4 0.4 0.4 1</ambient>
-      <background>0.7 0.7 0.7 1</background>
-      <shadows>1</shadows>
-    </scene>
-    <audio>
-      <device>default</device>
-    </audio>
-    <wind/>
-    <spherical_coordinates>
-      <surface_model>EARTH_WGS84</surface_model>
-      <latitude_deg>0</latitude_deg>
-      <longitude_deg>0</longitude_deg>
-      <elevation>0</elevation>
-      <heading_deg>0</heading_deg>
-    </spherical_coordinates>
     <model name='makerspace'>
       <pose>-4.075 4.0995 0 0 -0 0</pose>
+      <static>1</static>
       <link name='Wall_22'>
         <collision name='Wall_22_Collision'>
           <geometry>
@@ -127,9 +104,6 @@
             </script>
             <ambient>1 1 1 1</ambient>
           </material>
-          <meta>
-            <layer>0</layer>
-          </meta>
         </visual>
         <pose>-4.875 -9.925 0 0 -0 3.14159</pose>
         <self_collide>0</self_collide>
@@ -165,16 +139,6 @@
               <size>20 0.15 2.5</size>
             </box>
           </geometry>
-          <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Grey</name>
-            </script>
-            <ambient>1 1 1 1</ambient>
-          </material>
-          <meta>
-            <layer>0</layer>
-          </meta>
         </visual>
         <pose>-8.3 0 0 0 -0 1.5708</pose>
         <self_collide>0</self_collide>
@@ -210,16 +174,6 @@
               <size>16.75 0.15 2.5</size>
             </box>
           </geometry>
-          <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Grey</name>
-            </script>
-            <ambient>1 1 1 1</ambient>
-          </material>
-          <meta>
-            <layer>0</layer>
-          </meta>
         </visual>
         <pose>0 9.925 0 0 -0 0</pose>
         <self_collide>0</self_collide>
@@ -255,16 +209,6 @@
               <size>15 0.15 2.5</size>
             </box>
           </geometry>
-          <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Grey</name>
-            </script>
-            <ambient>1 1 1 1</ambient>
-          </material>
-          <meta>
-            <layer>0</layer>
-          </meta>
         </visual>
         <pose>8.3 2.5 0 0 -0 -1.5708</pose>
         <self_collide>0</self_collide>
@@ -300,16 +244,6 @@
               <size>0.15 0.15 2.5</size>
             </box>
           </geometry>
-          <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Grey</name>
-            </script>
-            <ambient>1 1 1 1</ambient>
-          </material>
-          <meta>
-            <layer>0</layer>
-          </meta>
         </visual>
         <pose>8.3 -4.925 0 0 -0 0</pose>
         <self_collide>0</self_collide>
@@ -345,16 +279,6 @@
               <size>5 0.15 2.5</size>
             </box>
           </geometry>
-          <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Grey</name>
-            </script>
-            <ambient>1 1 1 1</ambient>
-          </material>
-          <meta>
-            <layer>0</layer>
-          </meta>
         </visual>
         <pose>5.875 -4.925 0 0 -0 3.14159</pose>
         <self_collide>0</self_collide>
@@ -390,16 +314,6 @@
               <size>0.15 0.15 2.5</size>
             </box>
           </geometry>
-          <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Grey</name>
-            </script>
-            <ambient>1 1 1 1</ambient>
-          </material>
-          <meta>
-            <layer>0</layer>
-          </meta>
         </visual>
         <pose>3.45 -4.925 0 0 -0 0</pose>
         <self_collide>0</self_collide>
@@ -435,44 +349,256 @@
               <size>5 0.15 2.5</size>
             </box>
           </geometry>
-          <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Grey</name>
-            </script>
-            <ambient>1 1 1 1</ambient>
-          </material>
-          <meta>
-            <layer>0</layer>
-          </meta>
         </visual>
         <pose>-1.45 -7.5 0 0 -0 -1.5708</pose>
         <self_collide>0</self_collide>
         <enable_wind>0</enable_wind>
         <kinematic>0</kinematic>
       </link>
-      <static>1</static>
     </model>
-    <model name='unit_box'>
-      <pose>-11.1824 -4.84819 0.5 0 -0 0</pose>
-      <link name='link'>
+    <scene>
+      <ambient>0.4 0.4 0.4 1</ambient>
+      <background>0.7 0.7 0.7 1</background>
+      <shadows>1</shadows>
+    </scene>
+    <gravity>0 0 -9.8</gravity>
+    <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
+    <atmosphere type='adiabatic'/>
+    <physics type='ode'>
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+    <audio>
+      <device>default</device>
+    </audio>
+    <wind/>
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model>
+      <latitude_deg>0</latitude_deg>
+      <longitude_deg>0</longitude_deg>
+      <elevation>0</elevation>
+      <heading_deg>0</heading_deg>
+    </spherical_coordinates>
+    <model name='vehicle'>
+      <link name='base_footprint'>
         <inertial>
-          <mass>1</mass>
+          <pose>0 0 0.087138 0 -0 0</pose>
+          <mass>3.11</mass>
           <inertia>
-            <ixx>0.166667</ixx>
+            <ixx>0.0273855</ixx>
             <ixy>0</ixy>
             <ixz>0</ixz>
-            <iyy>0.166667</iyy>
+            <iyy>0.0273855</iyy>
             <iyz>0</iyz>
-            <izz>0.166667</izz>
+            <izz>0.0451</izz>
           </inertia>
-          <pose>0 0 0 0 -0 0</pose>
         </inertial>
-        <collision name='collision'>
+        <collision name='base_footprint_fixed_joint_lump__base_link_collision'>
+          <pose>0 0 0.06 0 -0 0</pose>
           <geometry>
             <box>
-              <size>0.999998 1 1</size>
+              <size>0.3 0.3 0.005</size>
             </box>
+          </geometry>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <friction>
+              <ode/>
+              <torsional>
+                <ode/>
+              </torsional>
+            </friction>
+            <bounce/>
+          </surface>
+          <max_contacts>10</max_contacts>
+        </collision>
+        <collision name='base_footprint_fixed_joint_lump__lidar_link_collision_1'>
+          <pose>0 0 0.1 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <length>0.0413</length>
+              <radius>0.05</radius>
+            </cylinder>
+          </geometry>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <friction>
+              <ode/>
+              <torsional>
+                <ode/>
+              </torsional>
+            </friction>
+            <bounce/>
+          </surface>
+          <max_contacts>10</max_contacts>
+        </collision>
+        <collision name='base_footprint_fixed_joint_lump__upper_plate_collision_2'>
+          <pose>0 0 0.14 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.005</size>
+            </box>
+          </geometry>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <friction>
+              <ode/>
+              <torsional>
+                <ode/>
+              </torsional>
+            </friction>
+            <bounce/>
+          </surface>
+          <max_contacts>10</max_contacts>
+        </collision>
+        <visual name='base_footprint_fixed_joint_lump__base_link_visual'>
+          <pose>0 0 0.06 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.005</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <name>Gazebo/Blue</name>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+            </script>
+          </material>
+        </visual>
+        <visual name='base_footprint_fixed_joint_lump__front_left_motor_visual_1'>
+          <pose>0.12 0.12 0.1 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.04 0.04 0.08</size>
+            </box>
+          </geometry>
+        </visual>
+        <visual name='base_footprint_fixed_joint_lump__front_right_motor_visual_2'>
+          <pose>0.12 -0.12 0.1 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.04 0.04 0.08</size>
+            </box>
+          </geometry>
+        </visual>
+        <visual name='base_footprint_fixed_joint_lump__lidar_link_visual_3'>
+          <pose>0 0 0.1 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <length>0.0413</length>
+              <radius>0.05</radius>
+            </cylinder>
+          </geometry>
+        </visual>
+        <visual name='base_footprint_fixed_joint_lump__rear_left_motor_visual_4'>
+          <pose>-0.12 0.12 0.1 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.04 0.04 0.08</size>
+            </box>
+          </geometry>
+        </visual>
+        <visual name='base_footprint_fixed_joint_lump__rear_right_motor_visual_5'>
+          <pose>-0.12 -0.12 0.1 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.04 0.04 0.08</size>
+            </box>
+          </geometry>
+        </visual>
+        <visual name='base_footprint_fixed_joint_lump__upper_plate_visual_6'>
+          <pose>0 0 0.14 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.3 0.3 0.005</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <name>Gazebo/Blue</name>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+            </script>
+          </material>
+        </visual>
+        <sensor name='lidar' type='ray'>
+          <update_rate>10</update_rate>
+          <visualize>1</visualize>
+          <ray>
+            <scan>
+              <horizontal>
+                <samples>360</samples>
+                <min_angle>-3.14159</min_angle>
+                <max_angle>3.14159</max_angle>
+                <resolution>1</resolution>
+              </horizontal>
+              <vertical>
+                <samples>1</samples>
+                <min_angle>0</min_angle>
+                <max_angle>0</max_angle>
+              </vertical>
+            </scan>
+            <range>
+              <min>0.15</min>
+              <max>12</max>
+            </range>
+          </ray>
+          <plugin name='gazebo_ros_laser' filename='libgazebo_ros_ray_sensor.so'>
+            <ros>
+              <remapping>~/out:=scan</remapping>
+            </ros>
+            <output_type>sensor_msgs/LaserScan</output_type>
+            <frame_name>lidar_link</frame_name>
+          </plugin>
+          <pose>0 0 0.1 0 -0 0</pose>
+        </sensor>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <joint name='front_left_wheel_joint' type='revolute'>
+        <pose relative_to='base_footprint'>0.12 0.1755 0.06 0 -0 0</pose>
+        <parent>base_footprint</parent>
+        <child>front_left_wheel</child>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name='front_left_wheel'>
+        <pose relative_to='front_left_wheel_joint'>0 0 0 0 -0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 -0 0</pose>
+          <mass>0.5</mass>
+          <inertia>
+            <ixx>0.000490042</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.000490042</iyy>
+            <iyz>0</iyz>
+            <izz>0.0009</izz>
+          </inertia>
+        </inertial>
+        <collision name='front_left_wheel_collision'>
+          <pose>0 0 0 1.5708 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <length>0.031</length>
+              <radius>0.06</radius>
+            </cylinder>
           </geometry>
           <max_contacts>10</max_contacts>
           <surface>
@@ -488,44 +614,56 @@
             </friction>
           </surface>
         </collision>
-        <visual name='visual'>
+        <visual name='front_left_wheel_visual'>
+          <pose>0 0 0 1.5708 -0 0</pose>
           <geometry>
-            <box>
-              <size>0.999998 1 1</size>
-            </box>
+            <cylinder>
+              <length>0.031</length>
+              <radius>0.06</radius>
+            </cylinder>
           </geometry>
-          <material>
-            <script>
-              <name>Gazebo/Grey</name>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-            </script>
-          </material>
         </visual>
         <self_collide>0</self_collide>
         <enable_wind>0</enable_wind>
         <kinematic>0</kinematic>
       </link>
-    </model>
-    <model name='unit_box_clone'>
-      <pose>-8.27343 1.78296 0.494749 0 0.001718 -0.000154</pose>
-      <link name='link'>
+      <joint name='front_right_wheel_joint' type='revolute'>
+        <pose relative_to='base_footprint'>0.12 -0.1755 0.06 0 -0 0</pose>
+        <parent>base_footprint</parent>
+        <child>front_right_wheel</child>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name='front_right_wheel'>
+        <pose relative_to='front_right_wheel_joint'>0 0 0 0 -0 0</pose>
         <inertial>
-          <mass>1</mass>
+          <pose>0 0 0 0 -0 0</pose>
+          <mass>0.5</mass>
           <inertia>
-            <ixx>0.166667</ixx>
+            <ixx>0.000490042</ixx>
             <ixy>0</ixy>
             <ixz>0</ixz>
-            <iyy>0.166667</iyy>
+            <iyy>0.000490042</iyy>
             <iyz>0</iyz>
-            <izz>0.166667</izz>
+            <izz>0.0009</izz>
           </inertia>
-          <pose>0 0 0 0 -0 0</pose>
         </inertial>
-        <collision name='collision'>
+        <collision name='front_right_wheel_collision'>
+          <pose>0 0 0 1.5708 -0 0</pose>
           <geometry>
-            <box>
-              <size>6.11682 1 1</size>
-            </box>
+            <cylinder>
+              <length>0.031</length>
+              <radius>0.06</radius>
+            </cylinder>
           </geometry>
           <max_contacts>10</max_contacts>
           <surface>
@@ -541,44 +679,56 @@
             </friction>
           </surface>
         </collision>
-        <visual name='visual'>
+        <visual name='front_right_wheel_visual'>
+          <pose>0 0 0 1.5708 -0 0</pose>
           <geometry>
-            <box>
-              <size>6.11682 1 1</size>
-            </box>
+            <cylinder>
+              <length>0.031</length>
+              <radius>0.06</radius>
+            </cylinder>
           </geometry>
-          <material>
-            <script>
-              <name>Gazebo/Grey</name>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-            </script>
-          </material>
         </visual>
         <self_collide>0</self_collide>
         <enable_wind>0</enable_wind>
         <kinematic>0</kinematic>
       </link>
-    </model>
-    <model name='unit_box_clone_clone'>
-      <pose>-11.6785 -1.36404 0.494749 -0 -0.001718 1.57067</pose>
-      <link name='link'>
+      <joint name='rear_left_wheel_joint' type='revolute'>
+        <pose relative_to='base_footprint'>-0.12 0.1755 0.06 0 -0 0</pose>
+        <parent>base_footprint</parent>
+        <child>rear_left_wheel</child>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name='rear_left_wheel'>
+        <pose relative_to='rear_left_wheel_joint'>0 0 0 0 -0 0</pose>
         <inertial>
-          <mass>1</mass>
+          <pose>0 0 0 0 -0 0</pose>
+          <mass>0.5</mass>
           <inertia>
-            <ixx>0.166667</ixx>
+            <ixx>0.000490042</ixx>
             <ixy>0</ixy>
             <ixz>0</ixz>
-            <iyy>0.166667</iyy>
+            <iyy>0.000490042</iyy>
             <iyz>0</iyz>
-            <izz>0.166667</izz>
+            <izz>0.0009</izz>
           </inertia>
-          <pose>0 0 0 0 -0 0</pose>
         </inertial>
-        <collision name='collision'>
+        <collision name='rear_left_wheel_collision'>
+          <pose>0 0 0 1.5708 -0 0</pose>
           <geometry>
-            <box>
-              <size>6.11682 1 1</size>
-            </box>
+            <cylinder>
+              <length>0.031</length>
+              <radius>0.06</radius>
+            </cylinder>
           </geometry>
           <max_contacts>10</max_contacts>
           <surface>
@@ -594,26 +744,109 @@
             </friction>
           </surface>
         </collision>
-        <visual name='visual'>
+        <visual name='rear_left_wheel_visual'>
+          <pose>0 0 0 1.5708 -0 0</pose>
           <geometry>
-            <box>
-              <size>6.11682 1 1</size>
-            </box>
+            <cylinder>
+              <length>0.031</length>
+              <radius>0.06</radius>
+            </cylinder>
           </geometry>
-          <material>
-            <script>
-              <name>Gazebo/Grey</name>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-            </script>
-          </material>
         </visual>
         <self_collide>0</self_collide>
         <enable_wind>0</enable_wind>
         <kinematic>0</kinematic>
       </link>
+      <joint name='rear_right_wheel_joint' type='revolute'>
+        <pose relative_to='base_footprint'>-0.12 -0.1755 0.06 0 -0 0</pose>
+        <parent>base_footprint</parent>
+        <child>rear_right_wheel</child>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name='rear_right_wheel'>
+        <pose relative_to='rear_right_wheel_joint'>0 0 0 0 -0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 -0 0</pose>
+          <mass>0.5</mass>
+          <inertia>
+            <ixx>0.000490042</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.000490042</iyy>
+            <iyz>0</iyz>
+            <izz>0.0009</izz>
+          </inertia>
+        </inertial>
+        <collision name='rear_right_wheel_collision'>
+          <pose>0 0 0 1.5708 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <length>0.031</length>
+              <radius>0.06</radius>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='rear_right_wheel_visual'>
+          <pose>0 0 0 1.5708 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <length>0.031</length>
+              <radius>0.06</radius>
+            </cylinder>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <plugin name='vehicle_joint_state' filename='libgazebo_ros_joint_state_publisher.so'>
+        <ros>
+          <remapping>~/out:=joint_states</remapping>
+        </ros>
+        <update_rate>30</update_rate>
+        <joint_name>front_left_wheel_joint</joint_name>
+        <joint_name>front_right_wheel_joint</joint_name>
+        <joint_name>rear_left_wheel_joint</joint_name>
+        <joint_name>rear_right_wheel_joint</joint_name>
+      </plugin>
+      <static>0</static>
+      <plugin name='mecanum_drive' filename='libgazebo_ros_planar_move.so'>
+        <ros>
+          <remapping>odom:=odom</remapping>
+        </ros>
+        <update_rate>100</update_rate>
+        <publish_odom>1</publish_odom>
+        <publish_odom_tf>1</publish_odom_tf>
+        <odometry_frame>odom</odometry_frame>
+        <robot_base_frame>base_footprint</robot_base_frame>
+      </plugin>
+      <pose>0 0 0.5 0 -0 0</pose>
     </model>
     <model name='unit_box_0'>
-      <pose>-10.3427 7.11109 0.5 0 -0 0</pose>
+      <pose>-8.82822 -5.06395 0.5 0 -0 0</pose>
       <link name='link'>
         <inertial>
           <mass>1</mass>
@@ -630,7 +863,7 @@
         <collision name='collision'>
           <geometry>
             <box>
-              <size>1 0.999999 1</size>
+              <size>1 1 1</size>
             </box>
           </geometry>
           <max_contacts>10</max_contacts>
@@ -650,7 +883,7 @@
         <visual name='visual'>
           <geometry>
             <box>
-              <size>1 0.999999 1</size>
+              <size>1 1 1</size>
             </box>
           </geometry>
           <material>
@@ -666,7 +899,7 @@
       </link>
     </model>
     <model name='unit_box_0_clone'>
-      <pose>-11.2862 9.35665 0.499707 0.000177 -0 0</pose>
+      <pose>-8.77112 -2.72407 0.494838 0 -0.001695 -3.2e-05</pose>
       <link name='link'>
         <inertial>
           <mass>1</mass>
@@ -683,7 +916,7 @@
         <collision name='collision'>
           <geometry>
             <box>
-              <size>1.70852 3.30998 1</size>
+              <size>6.09321 1 1</size>
             </box>
           </geometry>
           <max_contacts>10</max_contacts>
@@ -703,7 +936,219 @@
         <visual name='visual'>
           <geometry>
             <box>
-              <size>1.70852 3.30998 1</size>
+              <size>6.09321 1 1</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <name>Gazebo/Grey</name>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='unit_box_0_clone_clone'>
+      <pose>-5.651 6.17175 0.494838 0 -0.001695 -1.57067</pose>
+      <link name='link'>
+        <inertial>
+          <mass>1</mass>
+          <inertia>
+            <ixx>0.166667</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.166667</iyy>
+            <iyz>0</iyz>
+            <izz>0.166667</izz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>6.09321 1 1</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <box>
+              <size>6.09321 1 1</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <name>Gazebo/Grey</name>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='unit_box_0_clone_clone_clone'>
+      <pose>-11.3276 6.13914 0.494838 0 -0.001695 -1.57076</pose>
+      <link name='link'>
+        <inertial>
+          <mass>1</mass>
+          <inertia>
+            <ixx>0.166667</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.166667</iyy>
+            <iyz>0</iyz>
+            <izz>0.166667</izz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>6.0932 1.41177 1</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <box>
+              <size>6.0932 1.41177 1</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <name>Gazebo/Grey</name>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='unit_box_0_clone_clone_clone_clone'>
+      <pose>-11.2853 7.00037 0.5 -0 -0 -1.57079</pose>
+      <link name='link'>
+        <inertial>
+          <mass>1</mass>
+          <inertia>
+            <ixx>0.166667</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.166667</iyy>
+            <iyz>0</iyz>
+            <izz>0.166667</izz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>2.43141 1.41177 1</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <box>
+              <size>2.43141 1.41177 1</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <name>Gazebo/Grey</name>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='unit_box'>
+      <pose>-8.73582 5.99273 0.5 0 -0 0</pose>
+      <link name='link'>
+        <inertial>
+          <mass>1</mass>
+          <inertia>
+            <ixx>0.166667</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.166667</iyy>
+            <iyz>0</iyz>
+            <izz>0.166667</izz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>1 1 1</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <box>
+              <size>1 1 1</size>
             </box>
           </geometry>
           <material>
@@ -719,7 +1164,7 @@
       </link>
     </model>
     <model name='unit_box_1'>
-      <pose>-9.81532 7.63323 0.5 0 -0 0</pose>
+      <pose>-0.698542 8.74828 0.5 0 -0 0</pose>
       <link name='link'>
         <inertial>
           <mass>1</mass>
@@ -771,8 +1216,8 @@
         <kinematic>0</kinematic>
       </link>
     </model>
-    <model name='unit_box_2'>
-      <pose>-1.02354 8.50907 0.5 0 -0 0</pose>
+    <model name='unit_box_1_clone'>
+      <pose>2.31215 8.75292 0.499872 0 -9e-05 0</pose>
       <link name='link'>
         <inertial>
           <mass>1</mass>
@@ -789,7 +1234,7 @@
         <collision name='collision'>
           <geometry>
             <box>
-              <size>0.999999 0.999998 1</size>
+              <size>2.82926 1.71019 1</size>
             </box>
           </geometry>
           <max_contacts>10</max_contacts>
@@ -809,7 +1254,7 @@
         <visual name='visual'>
           <geometry>
             <box>
-              <size>0.999999 0.999998 1</size>
+              <size>2.82926 1.71019 1</size>
             </box>
           </geometry>
           <material>
@@ -824,8 +1269,8 @@
         <kinematic>0</kinematic>
       </link>
     </model>
-    <model name='unit_box_2_clone'>
-      <pose>2.31202 8.51659 0.499756 0 0.000153 0</pose>
+    <model name='unit_box_1_clone_clone'>
+      <pose>-0.732288 5.67877 0.499995 6e-06 -0 0</pose>
       <link name='link'>
         <inertial>
           <mass>1</mass>
@@ -842,7 +1287,7 @@
         <collision name='collision'>
           <geometry>
             <box>
-              <size>3.19542 1.49314 1</size>
+              <size>2.82926 1.71019 1</size>
             </box>
           </geometry>
           <max_contacts>10</max_contacts>
@@ -862,7 +1307,7 @@
         <visual name='visual'>
           <geometry>
             <box>
-              <size>3.19542 1.49314 1</size>
+              <size>2.82926 1.71019 1</size>
             </box>
           </geometry>
           <material>
@@ -877,8 +1322,8 @@
         <kinematic>0</kinematic>
       </link>
     </model>
-    <model name='unit_box_2_clone_0'>
-      <pose>-1.02625 4.92151 0.499756 0 0.000153 0</pose>
+    <model name='unit_box_1_clone_clone_clone'>
+      <pose>2.2519 5.71239 0.499995 6e-06 -0 0</pose>
       <link name='link'>
         <inertial>
           <mass>1</mass>
@@ -895,7 +1340,7 @@
         <collision name='collision'>
           <geometry>
             <box>
-              <size>3.19542 1.49314 1</size>
+              <size>2.82926 1.71019 1</size>
             </box>
           </geometry>
           <max_contacts>10</max_contacts>
@@ -915,7 +1360,7 @@
         <visual name='visual'>
           <geometry>
             <box>
-              <size>3.19542 1.49314 1</size>
+              <size>2.82926 1.71019 1</size>
             </box>
           </geometry>
           <material>
@@ -930,8 +1375,8 @@
         <kinematic>0</kinematic>
       </link>
     </model>
-    <model name='unit_box_2_clone_0_clone'>
-      <pose>2.29695 4.91998 0.499756 0 -0.000153 0</pose>
+    <model name='unit_box_1_clone_clone_clone_0'>
+      <pose>-0.71265 2.28328 0.499995 6e-06 -0 0</pose>
       <link name='link'>
         <inertial>
           <mass>1</mass>
@@ -948,7 +1393,7 @@
         <collision name='collision'>
           <geometry>
             <box>
-              <size>3.19542 1.49314 1</size>
+              <size>2.82926 1.71019 1</size>
             </box>
           </geometry>
           <max_contacts>10</max_contacts>
@@ -968,7 +1413,7 @@
         <visual name='visual'>
           <geometry>
             <box>
-              <size>3.19542 1.49314 1</size>
+              <size>2.82926 1.71019 1</size>
             </box>
           </geometry>
           <material>
@@ -983,8 +1428,8 @@
         <kinematic>0</kinematic>
       </link>
     </model>
-    <model name='unit_box_2_clone_0_clone_0'>
-      <pose>-0.956753 1.6028 0.499756 0 -0.000153 0</pose>
+    <model name='unit_box_1_clone_clone_clone_1'>
+      <pose>2.23534 2.28759 0.499995 6e-06 -0 0</pose>
       <link name='link'>
         <inertial>
           <mass>1</mass>
@@ -1001,7 +1446,7 @@
         <collision name='collision'>
           <geometry>
             <box>
-              <size>3.19542 1.49314 1</size>
+              <size>2.82926 1.71019 1</size>
             </box>
           </geometry>
           <max_contacts>10</max_contacts>
@@ -1021,7 +1466,7 @@
         <visual name='visual'>
           <geometry>
             <box>
-              <size>3.19542 1.49314 1</size>
+              <size>2.82926 1.71019 1</size>
             </box>
           </geometry>
           <material>
@@ -1036,64 +1481,11 @@
         <kinematic>0</kinematic>
       </link>
     </model>
-    <model name='unit_box_2_clone_0_clone_1'>
-      <pose>2.36954 1.60093 0.499756 0 -0.000153 0</pose>
-      <link name='link'>
-        <inertial>
-          <mass>1</mass>
-          <inertia>
-            <ixx>0.166667</ixx>
-            <ixy>0</ixy>
-            <ixz>0</ixz>
-            <iyy>0.166667</iyy>
-            <iyz>0</iyz>
-            <izz>0.166667</izz>
-          </inertia>
-          <pose>0 0 0 0 -0 0</pose>
-        </inertial>
-        <collision name='collision'>
-          <geometry>
-            <box>
-              <size>3.19542 1.49314 1</size>
-            </box>
-          </geometry>
-          <max_contacts>10</max_contacts>
-          <surface>
-            <contact>
-              <ode/>
-            </contact>
-            <bounce/>
-            <friction>
-              <torsional>
-                <ode/>
-              </torsional>
-              <ode/>
-            </friction>
-          </surface>
-        </collision>
-        <visual name='visual'>
-          <geometry>
-            <box>
-              <size>3.19542 1.49314 1</size>
-            </box>
-          </geometry>
-          <material>
-            <script>
-              <name>Gazebo/Grey</name>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-            </script>
-          </material>
-        </visual>
-        <self_collide>0</self_collide>
-        <enable_wind>0</enable_wind>
-        <kinematic>0</kinematic>
-      </link>
-    </model>
-    <state world_name='default'>
-      <sim_time>697 252000000</sim_time>
-      <real_time>703 524069670</real_time>
-      <wall_time>1769151176 103215762</wall_time>
-      <iterations>697252</iterations>
+    <state world_name='makerspace_world'>
+      <sim_time>304 975000000</sim_time>
+      <real_time>328 751845038</real_time>
+      <wall_time>1769156781 149412164</wall_time>
+      <iterations>304975</iterations>
       <model name='ground_plane'>
         <pose>0 0 0 0 -0 0</pose>
         <scale>1 1 1</scale>
@@ -1157,123 +1549,157 @@
         </link>
       </model>
       <model name='unit_box'>
-        <pose>-8.97932 -5.02773 0.494749 -0 -0.001718 -0.000154</pose>
-        <scale>6.11683 1 1</scale>
+        <pose>-9.98921 5.7626 0.499995 -1e-05 0 0</pose>
+        <scale>1 1 1</scale>
         <link name='link'>
-          <pose>-8.97932 -5.02773 0.494749 -0 -0.001718 -0.000154</pose>
-          <velocity>-0.003534 0 -0.21942 0 -0.075037 0</velocity>
-          <acceleration>-9.8 1.4e-05 0 -0.000308 0.721771 0</acceleration>
-          <wrench>-9.8 1.4e-05 0 0 -0 0</wrench>
+          <pose>-9.98921 5.7626 0.499995 -1e-05 0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>-0.004709 0.011055 -9.78158 -0.022108 -0.009414 -1e-06</acceleration>
+          <wrench>-0.004709 0.011055 -9.78158 0 -0 0</wrench>
         </link>
       </model>
       <model name='unit_box_0'>
-        <pose>-11.2962 5.95576 0.499707 -0.000177 0 0</pose>
-        <scale>1.70852 3.30998 1</scale>
+        <pose>-8.71154 -5.07077 0.494838 0 0.001695 -0.000148</pose>
+        <scale>6.09321 1 1</scale>
         <link name='link'>
-          <pose>-11.2962 5.95576 0.499707 -0.000177 0 0</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>-0 9.8 -0 1.22418 -1e-06 0</acceleration>
-          <wrench>-0 9.8 -0 0 -0 0</wrench>
+          <pose>-8.71154 -5.07077 0.494838 0 0.001695 -0.000148</pose>
+          <velocity>0.004203 -0 -0.217487 0 0.074693 0</velocity>
+          <acceleration>9.8 -1.4e-05 0 0.000298 -1.41019 -0</acceleration>
+          <wrench>9.8 -1.4e-05 0 0 -0 0</wrench>
         </link>
       </model>
       <model name='unit_box_0_clone'>
-        <pose>-11.2964 9.34858 0.5 0 -0 2e-06</pose>
+        <pose>-11.5021 -0.766416 0.494838 0 0.001695 -1.57067</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>-11.2964 9.34858 0.5 0 -0 2e-06</pose>
+          <pose>-11.5021 -0.766416 0.494838 0 0.001695 -1.57067</pose>
+          <velocity>0 -0.005341 -0.217488 0.074693 -0 0</velocity>
+          <acceleration>2.7e-05 -9.8 -0 -1.41006 0.000257 0</acceleration>
+          <wrench>2.7e-05 -9.8 -0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='unit_box_0_clone_clone'>
+        <pose>-5.651 5.41361 0.494838 -0 -0.001695 -1.5708</pose>
+        <scale>1 1.41177 1</scale>
+        <link name='link'>
+          <pose>-5.651 5.41361 0.494838 -0 -0.001695 -1.5708</pose>
+          <velocity>-0 0.0049 -0.217497 -0.074693 -0 0</velocity>
+          <acceleration>-0 9.8 0 1.41007 -0 0</acceleration>
+          <wrench>-0 9.8 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='unit_box_0_clone_clone_clone'>
+        <pose>-11.2847 4.50237 0.5 0 0 -1.5708</pose>
+        <scale>0.399037 1 1</scale>
+        <link name='link'>
+          <pose>-11.2847 4.50237 0.5 0 0 -1.5708</pose>
           <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>-5.19255 0.072403 9.3856 2.99931 1.41602 -3.11685</acceleration>
-          <wrench>-5.19255 0.072403 9.3856 0 -0 0</wrench>
+          <acceleration>6.82467 -0.000873 9.65545 0.001533 1.10101 -0.001916</acceleration>
+          <wrench>6.82467 -0.000873 9.65545 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='unit_box_0_clone_clone_clone_clone'>
+        <pose>-11.2853 7.00037 0.5 0 -0 -1.57079</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>-11.2853 7.00037 0.5 0 -0 -1.57079</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>6.82468 0.000933 9.65546 -0.001652 1.10102 0.001916</acceleration>
+          <wrench>6.82468 0.000933 9.65546 0 -0 0</wrench>
         </link>
       </model>
       <model name='unit_box_1'>
-        <pose>-9.81532 7.63323 0.499995 0 1e-05 0</pose>
+        <pose>-0.698526 8.74828 0.499872 0 9e-05 0</pose>
+        <scale>2.82926 1.71019 1</scale>
+        <link name='link'>
+          <pose>-0.698526 8.74828 0.499872 0 9e-05 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>9.8 0 0 3.14159 -0.36289 -3.14159</acceleration>
+          <wrench>9.8 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='unit_box_1_clone'>
+        <pose>2.3122 8.75292 0.5 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>-9.81532 7.63323 0.499995 0 1e-05 0</pose>
+          <pose>2.3122 8.75292 0.5 0 -0 0</pose>
           <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0.010615 -0.006191 -9.78231 0.012424 0.021225 1.8e-05</acceleration>
-          <wrench>0.010615 -0.006191 -9.78231 0 -0 0</wrench>
+          <acceleration>0.060132 5.5171 9.60185 1.40257 0.122093 0.000129</acceleration>
+          <wrench>0.060132 5.5171 9.60185 0 -0 0</wrench>
         </link>
       </model>
-      <model name='unit_box_2'>
-        <pose>-1.02352 8.50907 0.499756 0 0.000153 0</pose>
-        <scale>3.19542 1.49314 1</scale>
-        <link name='link'>
-          <pose>-1.02352 8.50907 0.499756 0 0.000153 0</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>9.8 0 -0 3.14159 1.44709 -3.14159</acceleration>
-          <wrench>9.8 0 -0 0 -0 0</wrench>
-        </link>
-      </model>
-      <model name='unit_box_2_clone'>
-        <pose>2.31197 8.51659 0.499756 0 -0.000153 0</pose>
+      <model name='unit_box_1_clone_clone'>
+        <pose>-0.732284 5.67877 0.5 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>2.31197 8.51659 0.499756 0 -0.000153 0</pose>
+          <pose>-0.732284 5.67877 0.5 0 -0 0</pose>
           <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>-9.8 -0 -0 -3.14159 -1.44709 -3.14159</acceleration>
-          <wrench>-9.8 -0 -0 0 -0 0</wrench>
+          <acceleration>0.060132 -5.5171 9.60185 -1.40257 0.122092 -0.000129</acceleration>
+          <wrench>0.060132 -5.5171 9.60185 0 -0 0</wrench>
         </link>
       </model>
-      <model name='unit_box_2_clone_0'>
-        <pose>-1.02625 4.92151 0.499756 0 0.000153 0</pose>
+      <model name='unit_box_1_clone_clone_clone'>
+        <pose>2.28024 5.69384 0.5 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>-1.02625 4.92151 0.499756 0 0.000153 0</pose>
+          <pose>2.28024 5.69384 0.5 0 -0 0</pose>
           <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>9.8 0 -0 3.14159 1.44709 -3.14159</acceleration>
-          <wrench>9.8 0 -0 0 -0 0</wrench>
+          <acceleration>0.060132 5.5171 9.60185 1.40257 0.122092 0.000129</acceleration>
+          <wrench>0.060132 5.5171 9.60185 0 -0 0</wrench>
         </link>
       </model>
-      <model name='unit_box_2_clone_0_clone'>
-        <pose>2.297 4.91998 0.499756 0 0.000153 0</pose>
+      <model name='unit_box_1_clone_clone_clone_0'>
+        <pose>-0.712648 2.28329 0.499995 -6e-06 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>2.297 4.91998 0.499756 0 0.000153 0</pose>
+          <pose>-0.712648 2.28329 0.499995 -6e-06 -0 0</pose>
           <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>9.8 -0 -0 -3.14159 1.44709 3.14159</acceleration>
-          <wrench>9.8 -0 -0 0 -0 0</wrench>
+          <acceleration>0.060132 0.198147 -9.60185 -0.422165 0.122091 0.006023</acceleration>
+          <wrench>0.060132 0.198147 -9.60185 0 -0 0</wrench>
         </link>
       </model>
-      <model name='unit_box_2_clone_0_clone_0'>
-        <pose>-0.956753 1.6028 0.499756 0 -0.000153 0</pose>
+      <model name='unit_box_1_clone_clone_clone_1'>
+        <pose>2.31917 2.28451 0.499995 -6e-06 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>-0.956753 1.6028 0.499756 0 -0.000153 0</pose>
+          <pose>2.31917 2.28451 0.499995 -6e-06 -0 0</pose>
           <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>-9.8 0 -0 3.14159 -1.44709 3.14159</acceleration>
-          <wrench>-9.8 0 -0 0 -0 0</wrench>
+          <acceleration>0.060132 0.198147 -9.60185 -0.422165 0.122091 0.006023</acceleration>
+          <wrench>0.060132 0.198147 -9.60185 0 -0 0</wrench>
         </link>
       </model>
-      <model name='unit_box_2_clone_0_clone_1'>
-        <pose>2.36959 1.60093 0.499756 0 0.000153 0</pose>
+      <model name='vehicle'>
+        <pose>1e-06 -4.6e-05 0 0 0 -1.3e-05</pose>
         <scale>1 1 1</scale>
-        <link name='link'>
-          <pose>2.36959 1.60093 0.499756 0 0.000153 0</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>9.8 -0 -0 -3.14159 1.44709 3.14159</acceleration>
-          <wrench>9.8 -0 -0 0 -0 0</wrench>
+        <link name='base_footprint'>
+          <pose>1e-06 -4.6e-05 0 0 0 -1.3e-05</pose>
+          <velocity>0 0 -0 0 -0 0</velocity>
+          <acceleration>0 -0 0 0 -0 0</acceleration>
+          <wrench>0 -1e-06 1e-06 0 -0 0</wrench>
         </link>
-      </model>
-      <model name='unit_box_clone'>
-        <pose>-6.09841 3.56165 0.494749 0 -0.001718 1.5708</pose>
-        <scale>1 1.75841 1</scale>
-        <link name='link'>
-          <pose>-6.09841 3.56165 0.494749 0 -0.001718 1.5708</pose>
-          <velocity>0 -0.014779 -0.21943 0.075037 -0 0</velocity>
-          <acceleration>0 -9.8 0 -0.721856 0 0</acceleration>
-          <wrench>0 -9.8 0 0 -0 0</wrench>
+        <link name='front_left_wheel'>
+          <pose>0.120003 0.175453 0.06 -5e-06 0.000981 -1.3e-05</pose>
+          <velocity>0 0 -0 1.2e-05 -0 0</velocity>
+          <acceleration>-0 -1e-06 0 -3e-05 -1e-06 0</acceleration>
+          <wrench>-0 -0 0 0 -0 0</wrench>
         </link>
-      </model>
-      <model name='unit_box_clone_clone'>
-        <pose>-11.6279 0.968836 0.494749 -0 0.001718 1.57093</pose>
-        <scale>1 1 1</scale>
-        <link name='link'>
-          <pose>-11.6279 0.968836 0.494749 -0 0.001718 1.57093</pose>
-          <velocity>0 0.0147 -0.219421 -0.075037 -0 -0</velocity>
-          <acceleration>-2.6e-05 9.8 -0 0.721839 -0.000237 0</acceleration>
-          <wrench>-2.6e-05 9.8 -0 0 -0 0</wrench>
+        <link name='front_right_wheel'>
+          <pose>0.119999 -0.175547 0.06 4e-06 -0.000155 -1.3e-05</pose>
+          <velocity>-0 -0 -0 -1.2e-05 -0 -0</velocity>
+          <acceleration>0 0 0 3.9e-05 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+        <link name='rear_left_wheel'>
+          <pose>-0.119997 0.175456 0.06 -5e-06 -0.001235 -1.3e-05</pose>
+          <velocity>-0 0 -0 1.2e-05 -0 0</velocity>
+          <acceleration>0 -1e-06 0 -3.1e-05 1e-06 -0</acceleration>
+          <wrench>0 -0 0 0 -0 0</wrench>
+        </link>
+        <link name='rear_right_wheel'>
+          <pose>-0.120001 -0.175544 0.06 4e-06 -0.000225 -1.3e-05</pose>
+          <velocity>-0 -0 -0 -1.2e-05 0 0</velocity>
+          <acceleration>0 0 1e-06 4e-05 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
         </link>
       </model>
       <light name='sun'>
@@ -1282,7 +1708,7 @@
     </state>
     <gui fullscreen='0'>
       <camera name='user_camera'>
-        <pose>-2.91853 -3.67532 31.8522 0 1.3658 1.5362</pose>
+        <pose>-0.023021 -7.12392 19.6123 0 1.0378 1.64022</pose>
         <view_controller>orbit</view_controller>
         <projection_type>perspective</projection_type>
       </camera>
