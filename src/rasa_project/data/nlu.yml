@@ -14,16 +14,19 @@ nlu:
     - 종료
     - 작업 끝
 
-- intent: move_to
+- intent: move_to_location
   examples: |
     - [레이저 커터](location)
-    - [레이저 커터](location)로 이동
-    - [레이저 커터](location)로 가줘
+    - [레이저 커터](location)로 이동해
     - [3D 프린터](location)
-    - [3D 프린터](location)로 가
+    - [3D 프린터](location)로 가줘
+    - [3D 프린터](location) 이동
     - [책상](location)
-    - [책상](location)으로 가라니까
-    - [공구함](location) 가줘
+    - [책상](location)으로 가자
+    - [공구함](location)
+    - [공구함](location)으로 가
+    - [충전](location)
+    - [충전](location)하러 가기
     - [충전](location) 구역으로
 
 - intent: stop
