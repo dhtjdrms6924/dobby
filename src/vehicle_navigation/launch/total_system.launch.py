@@ -16,8 +16,8 @@ def generate_launch_description():
     sim_launch = os.path.join(pkg_gaz, 'launch', 'sim_makerspace.launch.py')
     nav2_launch = os.path.join(pkg_nav2, 'launch', 'bringup_launch.py')
     
-    map_yaml = '/home/ukh0415/Hackathon/dobby/src/vehicle_navigation/maps/makerspace_map.yaml'
-    filter_yaml = os.path.join(pkg_desc, 'config', 'laser_filter.yaml')
+    map_yaml = '/home/ukh0415/Hackathon/dobby/src/vehicle_navigation/maps/makerspace_2.yaml'
+    filter_yaml = os.path.join(pkg_desc, 'config',  'laser_filter.yaml')
     
     # Nav2 기본 파라미터 파일 경로 (이게 비어있으면 Errno 2가 날 수 있음)
     params_file = '/home/ukh0415/Hackathon/dobby/src/vehicle_navigation/config/nav2_params.yaml'

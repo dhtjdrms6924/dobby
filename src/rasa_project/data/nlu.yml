@@ -6,25 +6,29 @@ nlu:
     - 안녕
     - 안녕하세요
     - 로봇 시작
+    - 헬로
 
 - intent: goodbye
   examples: |
-    - 안녕히 계세요
+    - 안녕히계세요
     - 종료
+    - 작업 끝
 
 - intent: move_to
   examples: |
-    - [안방](location)으로 가줘
-    - [거실](location) 가
-    - [주방](location)으로 이동해
-    - [안방](location)
-    - [거실](location)
-    - [주방](location)
-    - [안방](location)으로 가라고
+    - [레이저 커터](location)
+    - [레이저 커터](location)로 이동
+    - [레이저 커터](location)로 가줘
+    - [3D 프린터](location)
+    - [3D 프린터](location)로 가
+    - [책상](location)
+    - [책상](location)으로 가라니까
+    - [공구함](location) 가줘
+    - [충전](location) 구역으로
 
 - intent: stop
   examples: |
     - 멈춰
     - 정지
     - 그만해
-    - stop
+    - 위험해 멈춰
