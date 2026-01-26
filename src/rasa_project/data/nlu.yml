@@ -7,20 +7,26 @@ nlu:
     - 안녕하세요
     - 로봇 시작
     - 헬로
+    - 반가워
 
 - intent: goodbye
   examples: |
     - 안녕히계세요
     - 종료
     - 작업 끝
+    - 수고했어
 
-- intent: move_to_location
+- intent: move_to  # 주의: actions.py 및 domain.yml과 이름을 맞추세요
   examples: |
     - [레이저 커터](location)
     - [레이저 커터](location)로 이동해
     - [3D 프린터](location)
     - [3D 프린터](location)로 가줘
     - [3D 프린터](location) 이동
+    - [3D](location) 가기
+    - [프린터](location)
+    - [프린터기](location)로 가
+    - [삼디](location) 이동
     - [책상](location)
     - [책상](location)으로 가자
     - [공구함](location)
@@ -28,6 +34,15 @@ nlu:
     - [충전](location)
     - [충전](location)하러 가기
     - [충전](location) 구역으로
+
+# --- 추가된 동의어 섹션: "프린터"라고만 해도 "3D 프린터"로 인식하게 합니다 ---
+- synonym: 3D 프린터
+  examples: |
+    - 3D
+    - 프린터
+    - 삼디
+    - 프린터기
+    - 3d 프린터
 
 - intent: stop
   examples: |
