@@ -20,7 +20,7 @@ def generate_launch_description():
     filter_yaml = os.path.join(pkg_desc, 'config', 'laser_filter.yaml')
     
     # Nav2 기본 파라미터 파일 경로 (이게 비어있으면 Errno 2가 날 수 있음)
-    params_file = os.path.join(pkg_nav2, 'params', 'nav2_params.yaml')
+    params_file = '/home/ohseonggeun/robot_ws/src/vehicle_navigation/config/nav2_params.yaml'
 
     return LaunchDescription([
         LogInfo(msg="--- 통합 시스템 가동: Nav2 인자 보정 버전 ---"),
@@ -61,5 +61,14 @@ def generate_launch_description():
             cmd=['/home/ohseonggeun/rasa_ws/venv/bin/python3', '-m', 'rasa_sdk.endpoint', '--actions', 'actions'],
             cwd='/home/ohseonggeun/robot_ws/src/rasa_project',
             output='screen'
+        ),
+        
+        # 실제 하드웨어 연결을 위한 시리얼 브릿지 노드
+        Node(
+            package='vehicle_navigation',
+            executable='hardware_bridge.py', # CMake로 설치 시 파일명 그대로 사용
+            name='hardware_bridge',
+            output='screen',
+            parameters=[{'use_sim_time': False}] # 실제 하드웨어이므로 False
         )
     ])

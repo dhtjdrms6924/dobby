@@ -10,6 +10,7 @@ find_package(ament_cmake REQUIRED)
 # 1. Python 브릿지 스크립트 설치
 install(PROGRAMS
   rasa_bridge.py
+  hardware_bridge.py
   DESTINATION lib/${PROJECT_NAME}
 )
 
