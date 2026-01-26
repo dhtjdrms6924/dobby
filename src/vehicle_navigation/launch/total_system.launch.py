@@ -13,14 +13,14 @@ def generate_launch_description():
     pkg_nav2 = get_package_share_directory('nav2_bringup')
 
     # 2. 필수 파일 경로 설정
-    sim_launch = os.path.join(pkg_gaz, 'launch', 'sim.launch.py')
+    sim_launch = os.path.join(pkg_gaz, 'launch', 'sim_makerspace.launch.py')
     nav2_launch = os.path.join(pkg_nav2, 'launch', 'bringup_launch.py')
     
-    map_yaml = os.path.join(pkg_nav, 'maps', 'my_map.yaml')
+    map_yaml = '/home/ukh0415/Hackathon/dobby/src/vehicle_navigation/maps/makerspace_map.yaml'
     filter_yaml = os.path.join(pkg_desc, 'config', 'laser_filter.yaml')
     
     # Nav2 기본 파라미터 파일 경로 (이게 비어있으면 Errno 2가 날 수 있음)
-    params_file = os.path.join(pkg_nav2, 'params', 'nav2_params.yaml')
+    params_file = '/home/ukh0415/Hackathon/dobby/src/vehicle_navigation/config/nav2_params.yaml'
 
     return LaunchDescription([
         LogInfo(msg="--- 통합 시스템 가동: Nav2 인자 보정 버전 ---"),
@@ -52,14 +52,14 @@ def generate_launch_description():
 
         # 4. Rasa Bridge
         ExecuteProcess(
-            cmd=['python3', '/home/ohseonggeun/robot_ws/src/vehicle_navigation/rasa_bridge.py'],
+            cmd=['python3', '/home/ukh0415/Hackathon/dobby/src/vehicle_navigation/rasa_bridge.py'],
             output='screen'
         ),
 
         # 5. Rasa Action Server
         ExecuteProcess(
-            cmd=['/home/ohseonggeun/rasa_ws/venv/bin/python3', '-m', 'rasa_sdk.endpoint', '--actions', 'actions'],
-            cwd='/home/ohseonggeun/robot_ws/src/rasa_project',
+            cmd=['/home/ukh0415/venv_rasa/bin/python3', '-m', 'rasa_sdk.endpoint', '--actions', 'actions'],
+            cwd='/home/ukh0415/Hackathon/dobby/src/rasa_project',
             output='screen'
         )
     ])

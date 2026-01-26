@@ -20,7 +20,7 @@ find_package(xacro REQUIRED)
 install(DIRECTORY
   urdf
   config
-  launch
+  #launch
   DESTINATION share/${PROJECT_NAME}
 )
 
