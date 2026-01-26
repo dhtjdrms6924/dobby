@@ -92,9 +92,16 @@ nlu:
 
 - intent: move_to
   examples: |
-    - [안방](location)으로 가줘
-    - [안방](location) 가
-    - [안방](location)으로 이동해
-    - [안방](location)
-    - [거실](location)로 가줘
-    - [거실](location) 가
+    - [레이저](location)으로 가줘
+    - [레이저](location) 가
+    - [레이저](location)으로 이동해
+    - [레이저](location)
+    - [프린터](location)으로 가줘
+    - [프린터](location) 가
+    - [프린터](location)으로 이동해
+    - [프린터](location)
+    - [스크린](location)으로 가줘
+    - [스크린](location) 가
+    - [스크린](location)으로 이동해
+    - [스크린](location)
+    

@@ -13,13 +13,13 @@ class ActionMoveToGoal(Action):
         
         # 맵상의 좌표 정의 (안방 좌표 포함)
         goals = {
-            "안방": {"x": -3.636, "y": 3.619, "yaw": 0.0},
-            "거실": {"x": 1.2, "y": 0.5, "yaw": 0.0},
-            "주방": {"x": 3.5, "y": -1.2, "yaw": 0.0},
+            "레이저": {"x": -8.73, "y": 11.46, "yaw": 0.0},
+            "스크린": {"x": 1.83, "y": 11.78, "yaw": 0.0},
+            "프린터": {"x": -8.63, "y": -2.39, "yaw": 0.0},
         }
 
         if not location:
-            dispatcher.utter_message(text="어느 장소로 이동할까요? 안방, 거실 등이 가능합니다.")
+            dispatcher.utter_message(text="어느 장소로 이동할까요? 레이저, 스크린, 프린터 등이 가능합니다.")
             return []
 
         if location in goals:

@@ -25,12 +25,12 @@ def generate_launch_description():
     return LaunchDescription([
         LogInfo(msg="--- 통합 시스템 가동: Nav2 인자 보정 버전 ---"),
 
-        # 1. Gazebo 시뮬레이션
+        # 1. Gazebo 시뮬레이션 //라파에는 제거
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(sim_launch)
         ),
 
-        # 2. Laser Filter
+        # 2. Laser Filter  //라파에는 제거
         Node(
             package='laser_filters',
             executable='scan_to_scan_filter_chain',

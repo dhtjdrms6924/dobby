@@ -12,7 +12,7 @@ rules:
   - intent: bot_challenge
   - action: utter_iamabot
 
-- rule: 안방으로 이동 명령 처리
+- rule: 프린터으로 이동 명령 처리
   steps:
   - intent: move_to
   - action: action_move_to_goal
