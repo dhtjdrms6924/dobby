@@ -1,148 +1,122 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="vehicle">
 
-  <xacro:macro name="wheel_inertia" params="m r h">
+  <material name="wood_mdf"><color rgba="0.75 0.55 0.35 1.0"/></material>
+  <material name="black_mat"><color rgba="0.1 0.1 0.1 1.0"/></material>
+  <material name="red_mat"><color rgba="1.0 0.0 0.0 1.0"/></material>
+
+  <xacro:macro name="box_inertia" params="m w h d">
     <inertial>
       <mass value="${m}"/>
-      <inertia ixx="${(1/12)*m*(3*r*r + h*h)}" ixy="0" ixz="0"
-               iyy="${(1/12)*m*(3*r*r + h*h)}" iyz="0"
-               izz="${(1/2)*m*r*r}" />
+      <inertia ixx="${(1/12)*m*(h*h + d*d)}" ixy="0" ixz="0" iyy="${(1/12)*m*(w*w + d*d)}" iyz="0" izz="${(1/12)*m*(w*w + h*h)}"/>
     </inertial>
   </xacro:macro>
 
-  <xacro:property name="plate_side" value="0.30"/>      <xacro:property name="plate_thickness" value="0.005"/> <xacro:property name="internal_height" value="0.08"/>  <xacro:property name="wheel_radius" value="0.06"/>    <xacro:property name="wheel_width" value="0.031"/>   <xacro:property name="wheel_gap" value="0.01"/>      <xacro:property name="wheel_y_offset" value="${(plate_side/2) + wheel_gap + (wheel_width/2)}"/>
+  <xacro:property name="plate_size" value="0.30"/>
+  <xacro:property name="plate_thick" value="0.005"/> 
+  <xacro:property name="pillar_h" value="0.10"/>
+  <xacro:property name="mod_h" value="0.10"/>
+  
+  <xacro:property name="wheel_r" value="0.03"/>    <xacro:property name="wheel_w" value="0.031"/>
+  <xacro:property name="wheel_y_off" value="0.17"/>
 
   <link name="base_footprint"/>
-
   <joint name="base_joint" type="fixed">
-    <parent link="base_footprint"/>
-    <child link="base_link"/>
-    <origin xyz="0 0 ${wheel_radius}" rpy="0 0 0"/> 
+    <parent link="base_footprint"/><child link="base_link"/>
+    <origin xyz="0 0 ${wheel_r}" rpy="0 0 0"/> 
   </joint>
 
   <link name="base_link">
-    <visual>
-      <geometry><box size="${plate_side} ${plate_side} ${plate_thickness}"/></geometry>
-      <material name="blue"><color rgba="0.2 0.2 0.8 1.0"/></material>
-    </visual>
-    <collision>
-      <geometry><box size="${plate_side} ${plate_side} ${plate_thickness}"/></geometry>
-    </collision>
-    <inertial>
-      <mass value="2.0"/>
-      <inertia ixx="0.015" ixy="0" ixz="0" iyy="0.015" iyz="0" izz="0.03" />
-    </inertial>
+    <visual><geometry><box size="${plate_size} ${plate_size} ${plate_thick}"/></geometry><material name="wood_mdf"/></visual>
+    <collision><geometry><box size="${plate_size} ${plate_size} ${plate_thick}"/></geometry></collision>
+    <xacro:box_inertia m="1.5" w="${plate_size}" h="${plate_thick}" d="${plate_size}"/>
   </link>
 
-  <link name="upper_plate">
-    <visual>
-      <geometry><box size="${plate_side} ${plate_side} ${plate_thickness}"/></geometry>
-      <material name="blue"/>
-    </visual>
-    <collision>
-      <geometry><box size="${plate_side} ${plate_side} ${plate_thickness}"/></geometry>
-    </collision>
-    <inertial>
-      <mass value="1.0"/>
-      <inertia ixx="0.008" ixy="0" ixz="0" iyy="0.008" iyz="0" izz="0.015" />
-    </inertial>
+  <link name="mid_plate_link">
+    <visual><geometry><box size="${plate_size} ${plate_size} ${plate_thick}"/></geometry><material name="wood_mdf"/></visual>
+    <collision><geometry><box size="${plate_size} ${plate_size} ${plate_thick}"/></geometry></collision>
+    <xacro:box_inertia m="1.0" w="${plate_size}" h="${plate_thick}" d="${plate_size}"/>
   </link>
-
-  <joint name="upper_plate_joint" type="fixed">
-    <parent link="base_link"/>
-    <child link="upper_plate"/>
-    <origin xyz="0 0 ${internal_height}" rpy="0 0 0"/>
+  <joint name="mid_plate_joint" type="fixed">
+    <parent link="base_link"/><child link="mid_plate_link"/>
+    <origin xyz="0 0 ${pillar_h}" rpy="0 0 0"/> 
   </joint>
 
-  <xacro:macro name="wheel_unit" params="name x y_sign">
-    <link name="${name}_motor">
+  <xacro:macro name="radial_pillar" params="name x_s y_s x_e y_e">
+    <link name="p_${name}">
       <visual>
-        <geometry><box size="0.04 0.04 ${internal_height}"/></geometry>
-        <material name="silver"><color rgba="0.75 0.75 0.75 1.0"/></material>
+        <origin xyz="${(x_s+x_e)/2} ${(y_s+y_e)/2} ${pillar_h/2}" rpy="0 0 ${atan2(y_e-y_s, x_e-x_s)}"/>
+        <geometry><box size="${sqrt((x_e-x_s)**2 + (y_e-y_s)**2)} 0.005 ${pillar_h}"/></geometry>
+        <material name="black_mat"/>
       </visual>
     </link>
+    <joint name="p_${name}_j" type="fixed"><parent link="base_link"/><child link="p_${name}"/></joint>
+  </xacro:macro>
 
-    <joint name="${name}_motor_joint" type="fixed">
-      <parent link="base_link"/>
-      <child link="${name}_motor"/>
-      <origin xyz="${x} ${y_sign * (plate_side/2 - 0.03)} ${internal_height/2}" rpy="0 0 0"/>
-    </joint>
+  <xacro:radial_pillar name="rc" x_s="-0.05" y_s="0.0"  x_e="-0.15" y_e="0.0" />
+  <xacro:radial_pillar name="rl" x_s="-0.05" y_s="0.05" x_e="-0.14" y_e="0.14" />
+  <xacro:radial_pillar name="rr" x_s="-0.05" y_s="-0.05" x_e="-0.14" y_e="-0.14" />
+  <xacro:radial_pillar name="sl" x_s="0.05"  y_s="0.05" x_e="0.0"   y_e="0.15" />
+  <xacro:radial_pillar name="sr" x_s="0.05"  y_s="-0.05" x_e="0.0"   y_e="-0.15" />
 
-    <link name="${name}_wheel">
-      <visual>
-        <origin rpy="1.5708 0 0" xyz="0 0 0"/>
-        <geometry><cylinder length="${wheel_width}" radius="${wheel_radius}"/></geometry>
-        <material name="black"><color rgba="0.1 0.1 0.1 1.0"/></material>
-      </visual>
-      <collision>
-        <origin rpy="1.5708 0 0" xyz="0 0 0"/>
-        <geometry><cylinder length="${wheel_width}" radius="${wheel_radius}"/></geometry>
-      </collision>
-      <xacro:wheel_inertia m="0.5" r="${wheel_radius}" h="${wheel_width}"/>
+  <xacro:macro name="module_layer" params="n p z c">
+    <link name="mod_${n}">
+      <visual><geometry><box size="${plate_size} ${plate_size} ${mod_h}"/></geometry><material name="c"><color rgba="${c}"/></material></visual>
+      <collision><geometry><box size="${plate_size} ${plate_size} ${mod_h}"/></geometry></collision>
+      <xacro:box_inertia m="0.5" w="${plate_size}" h="${mod_h}" d="${plate_size}"/>
     </link>
+    <joint name="mod_${n}_joint" type="fixed"><parent link="${p}"/><child link="mod_${n}"/><origin xyz="0 0 ${z}"/></joint>
+  </xacro:macro>
 
-    <joint name="${name}_wheel_joint" type="continuous">
-      <parent link="base_link"/>
-      <child link="${name}_wheel"/>
-      <origin xyz="${x} ${y_sign * wheel_y_offset} 0"/> 
-      <axis xyz="0 1 0"/>
+  <xacro:module_layer n="1" p="mid_plate_link" z="${mod_h/2 + plate_thick}" c="0.4 0.4 0.4 1.0"/>
+  <xacro:module_layer n="2" p="mod_1"           z="${mod_h}"                 c="0.3 0.3 0.3 1.0"/>
+  <xacro:module_layer n="3" p="mod_2"           z="${mod_h}"                 c="0.2 0.2 0.2 1.0"/>
+
+  <xacro:macro name="wheel_unit" params="n x y">
+    <link name="${n}_wheel">
+      <visual><origin rpy="1.5708 0 0"/><geometry><cylinder length="${wheel_w}" radius="${wheel_r}"/></geometry><material name="black_mat"/></visual>
+      <collision><origin rpy="1.5708 0 0"/><geometry><cylinder length="${wheel_w}" radius="${wheel_r}"/></geometry></collision>
+      <inertial><mass value="0.5"/><inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/></inertial>
+    </link>
+    <joint name="${n}_wheel_joint" type="continuous">
+      <parent link="base_link"/><child link="${n}_wheel"/>
+      <origin xyz="${x} ${y * wheel_y_off} 0"/><axis xyz="0 1 0"/>
     </joint>
   </xacro:macro>
 
-  <xacro:wheel_unit name="front_left"  x="0.12"  y_sign="1"/>
-  <xacro:wheel_unit name="front_right" x="0.12"  y_sign="-1"/>
-  <xacro:wheel_unit name="rear_left"   x="-0.12" y_sign="1"/>
-  <xacro:wheel_unit name="rear_right"  x="-0.12" y_sign="-1"/>
+  <xacro:wheel_unit n="fl" x="0.12" y="1"/><xacro:wheel_unit n="fr" x="0.12" y="-1"/>
+  <xacro:wheel_unit n="rl" x="-0.12" y="1"/><xacro:wheel_unit n="rr" x="-0.12" y="-1"/>
 
   <link name="lidar_link">
-    <visual><geometry><cylinder radius="0.05" length="0.0413"/></geometry></visual>
-    <collision><geometry><cylinder radius="0.05" length="0.0413"/></geometry></collision>
-    <inertial><mass value="0.11"/><inertia ixx="0.0001" iyy="0.0001" izz="0.0001" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual><geometry><cylinder radius="0.03" length="0.04"/></geometry><material name="red_mat"/></visual>
+    <inertial><mass value="0.1"/><inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/></inertial>
   </link>
-
   <joint name="lidar_joint" type="fixed">
-    <parent link="base_link"/><child link="lidar_link"/><origin xyz="0 0 ${internal_height/2}"/>
+    <parent link="base_link"/><child link="lidar_link"/>
+    <origin xyz="0.10 0 0.05" rpy="0 0 0"/> 
   </joint>
 
-  <gazebo reference="base_link"><material>Gazebo/Blue</material></gazebo>
-  <gazebo reference="upper_plate"><material>Gazebo/Blue</material></gazebo>
-
+  <gazebo reference="base_link"><material>Gazebo/Wood</material></gazebo>
+  <gazebo reference="mid_plate_link"><material>Gazebo/Wood</material></gazebo>
   <gazebo reference="lidar_link">
-    <sensor type="ray" name="lidar">
-      <update_rate>10</update_rate>
-      <visualize>true</visualize>
+    <sensor type="ray" name="laser_sensor">
+      <visualize>true</visualize> <update_rate>10</update_rate>
       <ray>
-        <scan><horizontal><samples>360</samples><min_angle>-3.14159</min_angle><max_angle>3.14159</max_angle></horizontal></scan>
-        <range><min>0.40</min><max>12.0</max></range>
+        <scan><horizontal><samples>360</samples><resolution>1</resolution><min_angle>-3.14159</min_angle><max_angle>3.14159</max_angle></horizontal></scan>
+        <range><min>0.10</min><max>12.0</max></range>
       </ray>
-      <plugin name="gazebo_ros_laser" filename="libgazebo_ros_ray_sensor.so">
+      <plugin name="gazebo_ros_laser_controller" filename="libgazebo_ros_ray_sensor.so">
         <ros><remapping>~/out:=scan</remapping></ros>
         <output_type>sensor_msgs/LaserScan</output_type>
         <frame_name>lidar_link</frame_name>
       </plugin>
     </sensor>
   </gazebo>
-
-  <gazebo>
-    <plugin name="vehicle_joint_state" filename="libgazebo_ros_joint_state_publisher.so">
-      <ros><remapping>~/out:=joint_states</remapping></ros>
-      <update_rate>30</update_rate>
-      <joint_name>front_left_wheel_joint</joint_name>
-      <joint_name>front_right_wheel_joint</joint_name>
-      <joint_name>rear_left_wheel_joint</joint_name>
-      <joint_name>rear_right_wheel_joint</joint_name>
-    </plugin>
-  </gazebo>
-
-  <gazebo>
-    <plugin name="mecanum_drive" filename="libgazebo_ros_planar_move.so">
-      <ros><remapping>odom:=odom</remapping></ros>
-      <update_rate>100</update_rate>
-      <publish_odom>true</publish_odom>
-      <publish_odom_tf>true</publish_odom_tf>
-      <odometry_frame>odom</odometry_frame>
-      <robot_base_frame>base_footprint</robot_base_frame> 
-    </plugin>
-  </gazebo>
+  <gazebo><plugin name="planar_move" filename="libgazebo_ros_planar_move.so">
+    <ros><remapping>odom:=odom</remapping></ros>
+    <update_rate>100</update_rate>
+    <publish_odom>true</publish_odom><publish_odom_tf>true</publish_odom_tf>
+    <odometry_frame>odom</odometry_frame><robot_base_frame>base_footprint</robot_base_frame>
+  </plugin></gazebo>
 
 </robot>

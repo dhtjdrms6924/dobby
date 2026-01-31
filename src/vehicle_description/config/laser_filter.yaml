@@ -1,11 +1,44 @@
 scan_filter_chain:
+  # 1. 로봇 본체 내부 노이즈 제거
   - name: robot_body_filter
     type: laser_filters/LaserScanBoxFilter
     params:
-      box_frame: base_link # 로봇 중심 기준
-      min_x: -0.3 # 로봇 뒤쪽 경계
-      max_x: 0.3  # 로봇 앞쪽 경계
-      min_y: -0.3 # 로봇 왼쪽 경계
-      max_y: 0.3  # 로봇 오른쪽 경계
+      box_frame: base_link
+      min_x: -0.15
+      max_x: 0.15
+      min_y: -0.15
+      max_y: 0.15
       min_z: -0.1
       max_z: 0.5
+
+  # 2. 5개 사선 기둥 구간 도려내기
+  - name: pillar_filter
+    type: laser_filters/LaserScanRangeFilter
+    params:
+      lower_threshold: 0.0
+      upper_threshold: 100.0
+      filters:
+        # 후방 중앙 (180도)
+        - name: rear_center
+          type: laser_filters/LaserScanAngularBoundsFilter
+          params: {lower_angle: 3.00, upper_angle: 3.28} 
+          
+        # 후방 좌측 (약 143도)
+        - name: rear_left
+          type: laser_filters/LaserScanAngularBoundsFilter
+          params: {lower_angle: 2.45, upper_angle: 2.55} 
+          
+        # 후방 우측 (약 -143도)
+        - name: rear_right
+          type: laser_filters/LaserScanAngularBoundsFilter
+          params: {lower_angle: -2.55, upper_angle: -2.45}
+          
+        # 측면 좌측 (약 112도)
+        - name: side_left
+          type: laser_filters/LaserScanAngularBoundsFilter
+          params: {lower_angle: 1.90, upper_angle: 2.05} 
+          
+        # 측면 우측 (약 -112도)
+        - name: side_right
+          type: laser_filters/LaserScanAngularBoundsFilter
+          params: {lower_angle: -2.05, upper_angle: -1.90}
