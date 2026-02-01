@@ -1,0 +1,7 @@
+digraph G {
+"odom" -> "base_link"[label=" Broadcaster: default_authority\nAverage rate: 40.357\nBuffer length: 4.906\nMost recent transform: 1769926322.341421\nOldest transform: 1769926317.435211\n"];
+edge [style=invis];
+ subgraph cluster_legend { style=bold; color=black; label ="view_frames Result";
+"Recorded at time: 1769926322.333144"[ shape=plaintext ] ;
+}->"odom";
+}

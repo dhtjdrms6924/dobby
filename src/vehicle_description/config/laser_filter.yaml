@@ -21,24 +21,24 @@ scan_filter_chain:
         # 후방 중앙 (180도)
         - name: rear_center
           type: laser_filters/LaserScanAngularBoundsFilter
-          params: {lower_angle: 3.00, upper_angle: 3.28} 
+          params: {lower_angle: 3.107, upper_angle: 3.176 
           
         # 후방 좌측 (약 143도)
         - name: rear_left
           type: laser_filters/LaserScanAngularBoundsFilter
-          params: {lower_angle: 2.45, upper_angle: 2.55} 
+          params: {lower_angle: 2.583, upper_angle: 2.688} 
           
         # 후방 우측 (약 -143도)
         - name: rear_right
           type: laser_filters/LaserScanAngularBoundsFilter
-          params: {lower_angle: -2.55, upper_angle: -2.45}
+          params: {lower_angle: -2.688, upper_angle: -2.583}
           
         # 측면 좌측 (약 112도)
         - name: side_left
           type: laser_filters/LaserScanAngularBoundsFilter
-          params: {lower_angle: 1.90, upper_angle: 2.05} 
+          params: {lower_angle: 1.501, upper_angle: 1.606} 
           
         # 측면 우측 (약 -112도)
         - name: side_right
           type: laser_filters/LaserScanAngularBoundsFilter
-          params: {lower_angle: -2.05, upper_angle: -1.90}
+          params: {lower_angle: -1.606, upper_angle: -1.501}

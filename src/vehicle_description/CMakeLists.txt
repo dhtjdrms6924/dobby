@@ -21,7 +21,6 @@ install(DIRECTORY
   urdf
   config
   launch
-  meshes
   DESTINATION share/${PROJECT_NAME}
 )
 
